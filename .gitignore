@@ -5,3 +5,4 @@ venv/
 .DS_Store
 data/
 *.ipynb_checkpoints/
+words_of_space/

@@ -61,3 +61,13 @@ The real conversation stream lands at DFA α = 0.737, between the HRV pink regim
 MIT.
 
 Primitives follow standard references: Rosenstein 1993 (Lyapunov), Peng 1994 (DFA), Hausdorff 1996 (HRV characterisation).
+
+## words_of_space.py — the chain+stream applied to a personal corpus
+Takes a ChatGPT/Claude-style conversation export (default `~/Downloads/fabric-of.json`) and produces three streams per user message:
+- Registration: OIO byte-encoding from `oi0-ei/between.html`, invertible.
+- Meaning: TF-IDF + TruncatedSVD, 128-dim semantic vector, local compute.
+- Trajectory: the sequence of embeddings over time, 1D-projected for the five lenses.
+
+Outputs under `words_of_space/` are **gitignored** because they contain the users own text. Clone, point at your own export, run.
+
+Labels are controlled by env vars `LENS_PERSONAL_KEYS` and `LENS_WORK_KEYS` (comma-separated).
